@@ -1,0 +1,65 @@
+name: Feedback
+description: Tell me where the coordinator loop breaks in your workflow
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying the free sample. Disclosure: I am validating whether
+        a paid full version of this kit is worth building; it does not exist
+        yet and there is nothing to buy.
+
+        Please use sanitized examples only: no secrets, tokens, private
+        hostnames, private paths, or company/personal identifiers.
+  - type: dropdown
+    id: agents
+    attributes:
+      label: How many coding agents do you run on real projects?
+      options:
+        - "1"
+        - "2"
+        - "3 or more"
+        - "None yet, evaluating"
+    validations:
+      required: true
+  - type: textarea
+    id: breaks
+    attributes:
+      label: Where does multi-agent coordination break first for you?
+      description: Collisions, false "done", lost context, quota burn, merge pain — or something else? A short sanitized example helps most.
+      placeholder: "Example: both agents edited the same module; one claimed tests passed; nobody could tell which diff was current."
+    validations:
+      required: true
+  - type: dropdown
+    id: parallelism
+    attributes:
+      label: How do you split parallel work today?
+      options:
+        - "I don't — strictly one writer at a time"
+        - "File ownership"
+        - "Separate worktrees / branches"
+        - "By phase (plan first, then implement)"
+        - "No system yet"
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How do you verify "done" and log quota/cost per session?
+      description: Diff review, tests, live checks, session reports, token logs — what do you actually do, and what do you skip?
+    validations:
+      required: false
+  - type: textarea
+    id: missing
+    attributes:
+      label: What is missing from the sample that would make it usable for you?
+      description: A template, a worked example, a recovery playbook, a checker — name the one thing that matters most.
+    validations:
+      required: false
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Sanitization check
+      options:
+        - label: This issue contains no secrets, tokens, private hostnames/paths, or company/personal identifiers.
+          required: true

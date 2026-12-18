@@ -1,0 +1,51 @@
+name: Price intent
+description: Would you pay for a full version? Validation only — no payment, no preorder, no email signup
+title: "[Price intent] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Disclosure: the paid full version of this kit **does not exist yet**.
+        This form only measures whether it is worth building. Answering costs
+        nothing, collects no email address, and creates no obligation.
+
+        A full version would add: the complete coordinator operating system,
+        worked examples, recovery playbooks, filled-in template examples, a
+        session ledger / cost log, and Markdown + PDF, version-stamped.
+        No 1:1 setup or support is planned.
+  - type: dropdown
+    id: intent
+    attributes:
+      label: If the full kit existed, which best describes you?
+      options:
+        - "I would buy at $19"
+        - "I would buy at $29"
+        - "Free sample only"
+        - "Not interested"
+    validations:
+      required: true
+  - type: dropdown
+    id: agents
+    attributes:
+      label: How many coding agents do you run on real projects?
+      options:
+        - "1"
+        - "2"
+        - "3 or more"
+        - "None yet, evaluating"
+    validations:
+      required: true
+  - type: textarea
+    id: deciding-factor
+    attributes:
+      label: What would decide it for you?
+      description: The one included item that would make it worth paying for — or the reason free-only is enough.
+    validations:
+      required: false
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Sanitization check
+      options:
+        - label: This issue contains no secrets, tokens, private hostnames/paths, or company/personal identifiers.
+          required: true
