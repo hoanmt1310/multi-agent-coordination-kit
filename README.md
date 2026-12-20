@@ -1,9 +1,18 @@
-# Multi-Agent Coordination Kit — free sample
+# Token-Efficient Multi-Agent Coordination Kit — free sample
 
-**Run two coding agents on the same projects without collisions, false "done", or quota bonfires.**
+**Coordinate coding agents such as Codex, Antigravity, and Claude Code without
+collisions, false "done", or quota bonfires — and without burning tokens on
+ceremony small tasks do not need.**
 
-This repository is a free sample: one full chapter, practical coordination guides, and a small set of Markdown templates you can drop into a
-real project today.
+Use a **fast lane** for small, reversible, single-agent work (no plan review,
+worktree, manifest, or line-feedback round) and a **heavy lane** for
+multi-agent, production, or public changes (writer lock, isolated worktrees,
+merge gate, handoff manifest, public audit, visual QA). A task ledger,
+quota-aware routing, a per-task token budget with a stop-and-report threshold,
+and one short delta report per task keep agents from re-reading history,
+running duplicates, or looping thank-yous. Token savings depend on the task;
+no percentage is guaranteed. Tool names are neutral examples only; no
+endorsement or affiliation is implied.
 
 > **Honest status:** I am validating whether a paid full version of this kit is
 > worth building. **The paid kit does not exist yet.** There is nothing to buy
@@ -23,9 +32,9 @@ real projects and are tired of:
 - quota burning on wrong-fit tasks while the human dispatches by hand,
 - parallel work that looks productive until merge time.
 
-If you use a single agent occasionally, you probably do not need this. The
-brief/evidence loop may still help, but the coordination parts assume at least
-two agents (or one agent plus a reviewer).
+The fast lane also helps with occasional single-agent work. The heavier
+coordination controls are intended for shared work or changes with wider
+consequences.
 
 ## What is in this sample
 
@@ -51,6 +60,12 @@ two agents (or one agent plus a reviewer).
 | [`templates/design-handoff-brief.md`](templates/design-handoff-brief.md) | Design brief carrying tokens, structure, and original HTML references. |
 | [`templates/handoff-manifest.md`](templates/handoff-manifest.md) | File handoff manifest with SHA-256 and size per file. |
 | [`templates/quota-budget.md`](templates/quota-budget.md) | Quota/token budget, estimate vs actual, failed attempts included. |
+| [`FAST-LANE-AND-HEAVY-LANE.md`](FAST-LANE-AND-HEAVY-LANE.md) | Choose controls by blast radius: fast lane skips ceremony, heavy lane keeps lock/worktree/merge gate/audit. |
+| [`DELTA-REPORTS-AND-LESSONS.md`](DELTA-REPORTS-AND-LESSONS.md) | One short delta report per task; lessons scored for usefulness with review/expiry so context stays clean. |
+| [`PROPOSE-PROBE-COMPOSE.md`](PROPOSE-PROBE-COMPOSE.md) | Budgeted two-probe comparison for hard or previously failed work — and when not to use it. |
+| [`templates/delta-report.md`](templates/delta-report.md) | Compact done/files/tests/evidence/remaining/quota report. |
+| [`templates/lesson-record.md`](templates/lesson-record.md) | Lesson with usefulness score, reuse count, owner, review and expiry dates. |
+| [`templates/lane-decision.md`](templates/lane-decision.md) | Lane checklist, escalation triggers, token budget and stop threshold. |
 
 ## Quick start (15 minutes)
 
@@ -58,20 +73,27 @@ two agents (or one agent plus a reviewer).
    root. Fill in the `{{PLACEHOLDERS}}`.
 2. Write your routing matrix and quota thresholds into `AGENTS.md` using
    [`ROUTING-AND-BUSY-LOCK.md`](ROUTING-AND-BUSY-LOCK.md).
-3. Before dispatching any task, record the busy lock in `CURRENT.md`: agent,
-   task, scope/files, start time, expected evidence.
-4. Brief every task in writing with [`templates/brief.md`](templates/brief.md).
-5. Before accepting "done", run
-   [`templates/verification-checklist.md`](templates/verification-checklist.md)
-   and record the session with
-   [`templates/session-report.md`](templates/session-report.md).
-6. For parallel work, give each writer an isolated worktree/branch and merge
-   only through the gate in
+3. Choose a lane with [`templates/lane-decision.md`](templates/lane-decision.md)
+   and record the task in your ledger: owner, scope, lane, token budget,
+   stop-and-report threshold, expected evidence. Fast work needs one owner;
+   heavy work needs the writer lock and isolation controls in
    [`PARALLEL-WORKTREES-AND-MERGE-GATE.md`](PARALLEL-WORKTREES-AND-MERGE-GATE.md).
-   Hand work between agents with
-   [`templates/handoff-manifest.md`](templates/handoff-manifest.md), and cap
-   review/thank-you rounds as in
+4. Brief every task in writing with [`templates/brief.md`](templates/brief.md),
+   pointing at only the relevant rules and active lessons — not whole history
+   files.
+5. Execute the lane's checks. Fast work keeps a narrow test/read-back; heavy
+   work retains the merge gate, handoff manifest, line feedback, public audit,
+   and desktop/mobile visual QA where a UI changes.
+6. Accept work from one delta report
+   ([`templates/delta-report.md`](templates/delta-report.md)) verified against
+   [`templates/verification-checklist.md`](templates/verification-checklist.md);
+   keep [`templates/session-report.md`](templates/session-report.md) for
+   session-level accounting. Cap review/thank-you rounds as in
    [`QUOTA-AND-TOKEN-BUDGET.md`](QUOTA-AND-TOKEN-BUDGET.md).
+7. Use [`PROPOSE-PROBE-COMPOSE.md`](PROPOSE-PROBE-COMPOSE.md) only when a hard
+   or previously failed task warrants two bounded probes. Agents may propose
+   lessons; the coordinator scores, reviews, and prunes them
+   ([`DELTA-REPORTS-AND-LESSONS.md`](DELTA-REPORTS-AND-LESSONS.md)).
 
 That is the whole loop. The sample chapter explains why each step exists and
 what breaks when you skip it.
@@ -112,7 +134,8 @@ use them in your own projects, commercial or not. The guide text
 (`SAMPLE-CHAPTER.md`, `ROUTING-AND-BUSY-LOCK.md`,
 `PARALLEL-WORKTREES-AND-MERGE-GATE.md`, `TASK-LEDGER-AND-RECOVERY.md`,
 `REVIEW-FEEDBACK-AND-UI-DEFECTS.md`, `DESIGN-HANDOFF.md`,
-`QUOTA-AND-TOKEN-BUDGET.md`, and this README) is
+`QUOTA-AND-TOKEN-BUDGET.md`, `FAST-LANE-AND-HEAVY-LANE.md`,
+`DELTA-REPORTS-AND-LESSONS.md`, `PROPOSE-PROBE-COMPOSE.md`, and this README) is
 copyrighted by the author; see [`NOTICE.md`](NOTICE.md) for the exact split.
 
 Third-party tool names, where mentioned anywhere in this repository, are

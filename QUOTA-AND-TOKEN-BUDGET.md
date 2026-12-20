@@ -29,6 +29,17 @@ Specify an input and output token estimate, total spending or usage ceiling wher
 
 Separate setup from steady-state work. Initial environment inspection, dependency discovery, and first-run validation may consume more capacity than later tasks. Record that setup cost once rather than presenting it as the normal cost of every future run.
 
+### Per-task ceiling and stop threshold
+
+Record the task's lane, token ceiling, and a lower stop-and-report threshold
+with enough reserve for verification and one delta report. Account for
+relevant context, tool output, failed attempts, probes, integration, and
+review using the usage categories the runtime exposes. Before exceeding the
+threshold, stop and report to the coordinator; continuing requires a revised
+budget. If usage is unavailable, record that limit and use a conservative
+estimate to stop early rather than treating unknown usage as zero. See
+`templates/lane-decision.md`.
+
 ## Compare estimate with actual use
 
 After each attempt, record the reported input, output, and any separately reported usage categories, along with their source. Use the provider's accounting semantics and avoid double-counting categories. When actual token counts are unavailable, mark them unknown; character counts and elapsed time are not equivalent token measurements.
@@ -42,6 +53,12 @@ Review variance to improve the next estimate. Unexpected context size, tool outp
 Default to two agreed review rounds unless the brief says otherwise. Consolidate feedback, make the bounded correction, and verify it. Stop thank-you and acknowledgement loops after the agreed rounds. A closing message should communicate status, evidence, and unresolved work without inviting another empty exchange.
 
 At the cap, deliver accepted work and mark remaining requirements blocked or deferred. Request a new budget only when completing those requirements needs additional authorization. Do not claim completion merely because the budget ended.
+
+Set an explicit cap on thank-you/confirmation rounds in every brief; use at
+most two unless the coordinator authorizes a different cap. Do not dispatch an
+agent merely to acknowledge a report. Necessary clarification or approval
+still follows the applicable gate. Deliver one task delta report using
+`templates/delta-report.md`, then stop when no substantive work remains.
 
 ## Failure modes
 
