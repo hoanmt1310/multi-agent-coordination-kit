@@ -24,6 +24,9 @@ SOFTWARE.
 
 Scope note: this MIT License covers the templates in `templates/` and the
 issue-form definitions in `.github/ISSUE_TEMPLATE/`. The guide text
-(`README.md`, `SAMPLE-CHAPTER.md`, `ROUTING-AND-BUSY-LOCK.md`, `NOTICE.md`)
+(`README.md`, `SAMPLE-CHAPTER.md`, `ROUTING-AND-BUSY-LOCK.md`,
+`PARALLEL-WORKTREES-AND-MERGE-GATE.md`, `TASK-LEDGER-AND-RECOVERY.md`,
+`REVIEW-FEEDBACK-AND-UI-DEFECTS.md`, `DESIGN-HANDOFF.md`,
+`QUOTA-AND-TOKEN-BUDGET.md`, `NOTICE.md`)
 is copyrighted by the author and is not MIT-licensed. See `NOTICE.md` for the
 exact split.

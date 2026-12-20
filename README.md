@@ -2,8 +2,7 @@
 
 **Run two coding agents on the same projects without collisions, false "done", or quota bonfires.**
 
-This repository is a free sample: one full chapter, a one-page routing and
-busy-lock reference, and a small set of Markdown templates you can drop into a
+This repository is a free sample: one full chapter, practical coordination guides, and a small set of Markdown templates you can drop into a
 real project today.
 
 > **Honest status:** I am validating whether a paid full version of this kit is
@@ -41,6 +40,17 @@ two agents (or one agent plus a reviewer).
 | [`templates/brief.md`](templates/brief.md) | Task brief with scope, do-not-touch list, and evidence required. |
 | [`templates/session-report.md`](templates/session-report.md) | Session report with agent, model/mode, and quota used. |
 | [`templates/verification-checklist.md`](templates/verification-checklist.md) | Evidence checklist to run before believing "done". |
+| [`PARALLEL-WORKTREES-AND-MERGE-GATE.md`](PARALLEL-WORKTREES-AND-MERGE-GATE.md) | Isolated worktrees/branches per writer, with a review and merge gate. |
+| [`TASK-LEDGER-AND-RECOVERY.md`](TASK-LEDGER-AND-RECOVERY.md) | Task ledger, writer lock, Stop/Reassign honesty, and crash recovery without duplicate reruns. |
+| [`REVIEW-FEEDBACK-AND-UI-DEFECTS.md`](REVIEW-FEEDBACK-AND-UI-DEFECTS.md) | Line-level diff feedback and reproducible UI defect capture. |
+| [`DESIGN-HANDOFF.md`](DESIGN-HANDOFF.md) | Design-system plus original HTML handoff — never screenshots alone. |
+| [`QUOTA-AND-TOKEN-BUDGET.md`](QUOTA-AND-TOKEN-BUDGET.md) | Quota preflight, warning thresholds, model routing, and round caps. |
+| [`templates/task-ledger.md`](templates/task-ledger.md) | Ledger row template: owner, lock, heartbeat, state, evidence. |
+| [`templates/diff-feedback.md`](templates/diff-feedback.md) | Line-level review finding with acceptance check. |
+| [`templates/ui-defect-report.md`](templates/ui-defect-report.md) | UI defect capture: selector, HTML, computed style, viewport, theme. |
+| [`templates/design-handoff-brief.md`](templates/design-handoff-brief.md) | Design brief carrying tokens, structure, and original HTML references. |
+| [`templates/handoff-manifest.md`](templates/handoff-manifest.md) | File handoff manifest with SHA-256 and size per file. |
+| [`templates/quota-budget.md`](templates/quota-budget.md) | Quota/token budget, estimate vs actual, failed attempts included. |
 
 ## Quick start (15 minutes)
 
@@ -55,6 +65,13 @@ two agents (or one agent plus a reviewer).
    [`templates/verification-checklist.md`](templates/verification-checklist.md)
    and record the session with
    [`templates/session-report.md`](templates/session-report.md).
+6. For parallel work, give each writer an isolated worktree/branch and merge
+   only through the gate in
+   [`PARALLEL-WORKTREES-AND-MERGE-GATE.md`](PARALLEL-WORKTREES-AND-MERGE-GATE.md).
+   Hand work between agents with
+   [`templates/handoff-manifest.md`](templates/handoff-manifest.md), and cap
+   review/thank-you rounds as in
+   [`QUOTA-AND-TOKEN-BUDGET.md`](QUOTA-AND-TOKEN-BUDGET.md).
 
 That is the whole loop. The sample chapter explains why each step exists and
 what breaks when you skip it.
@@ -92,7 +109,10 @@ identifiers in issues. Sanitized examples only.
 
 The templates in `templates/` are MIT-licensed (see [`LICENSE`](LICENSE)) —
 use them in your own projects, commercial or not. The guide text
-(`SAMPLE-CHAPTER.md`, `ROUTING-AND-BUSY-LOCK.md`, and this README) is
+(`SAMPLE-CHAPTER.md`, `ROUTING-AND-BUSY-LOCK.md`,
+`PARALLEL-WORKTREES-AND-MERGE-GATE.md`, `TASK-LEDGER-AND-RECOVERY.md`,
+`REVIEW-FEEDBACK-AND-UI-DEFECTS.md`, `DESIGN-HANDOFF.md`,
+`QUOTA-AND-TOKEN-BUDGET.md`, and this README) is
 copyrighted by the author; see [`NOTICE.md`](NOTICE.md) for the exact split.
 
 Third-party tool names, where mentioned anywhere in this repository, are

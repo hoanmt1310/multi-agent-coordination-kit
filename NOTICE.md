@@ -8,7 +8,9 @@ This repository contains two kinds of material, licensed differently:
 
 The templates in `templates/` (`AGENTS.md`, `CURRENT.md`, `HANDOFF.md`,
 `CHANGELOG.md`, `brief.md`, `session-report.md`,
-`verification-checklist.md`) and the issue-form definitions in
+`verification-checklist.md`, `task-ledger.md`, `diff-feedback.md`,
+`ui-defect-report.md`, `design-handoff-brief.md`, `handoff-manifest.md`,
+`quota-budget.md`) and the issue-form definitions in
 `.github/ISSUE_TEMPLATE/` are licensed under the MIT License. See
 [`LICENSE`](LICENSE) for the full text. Use them in your own projects,
 including commercial ones, with the copyright and permission notice retained.
@@ -16,7 +18,9 @@ including commercial ones, with the copyright and permission notice retained.
 ## Copyrighted guide text
 
 The guide text — `README.md`, `SAMPLE-CHAPTER.md`,
-`ROUTING-AND-BUSY-LOCK.md`, and this notice — is copyrighted by the author
+`ROUTING-AND-BUSY-LOCK.md`, `PARALLEL-WORKTREES-AND-MERGE-GATE.md`,
+`TASK-LEDGER-AND-RECOVERY.md`, `REVIEW-FEEDBACK-AND-UI-DEFECTS.md`,
+`DESIGN-HANDOFF.md`, `QUOTA-AND-TOKEN-BUDGET.md`, and this notice — is copyrighted by the author
 and is **not** covered by the MIT License. All rights are reserved except
 that you may:
 
