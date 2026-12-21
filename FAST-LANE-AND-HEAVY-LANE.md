@@ -10,8 +10,8 @@ Token savings can come from avoiding re-reads, wrong-fit routing, duplicate runs
 
 | Situation | Lane | Reason |
 |---|---|---|
-| Small internal wording fix with known rollback | Fast | Tight scope, one agent, reversible |
-| Long isolated internal document edit | Fast | Length alone does not increase blast radius |
+| Small internal single-file wording fix with known narrow test and rollback | Fast | One agent, reversible, all fast criteria required |
+| Long isolated internal single-file document edit | Fast | All fast criteria required; length alone does not increase blast radius |
 | One-line firewall or mail configuration change | Heavy | Connectivity, delivery, and security consequences |
 | One-line public page or repository change | Heavy | Public exposure requires review |
 | Several agents implementing an integrated feature | Heavy | Ownership and integration risks |
@@ -21,12 +21,13 @@ All fast conditions must hold. Unknown consequences require a read-only investig
 
 ## Fast lane checklist
 
-- [ ] One agent owns the task; no concurrent writer overlaps its scope.
+- [ ] One agent, one file; no concurrent writer overlaps its scope.
+- [ ] No config/auth/secret changes.
 - [ ] Behavior is small, scope is tight, and rollback is understood.
 - [ ] No production/public surface, security-sensitive effect, or irreversible action.
 - [ ] Relevant rules, acceptance criteria, budget, and boundaries are known.
 - [ ] A task ledger entry records owner, scope, lane, status, and evidence location.
-- [ ] A narrow test or document read-back checks actual acceptance criteria.
+- [ ] A narrow test or document read-back is known before starting and checks actual acceptance criteria.
 - [ ] One delta report records results, evidence, limitations, and remaining work.
 
 Skip plan review, a separate worktree, a handoff manifest, and line-diff feedback. Keep a brief goal and boundaries. A simple ownership check suffices with one writer; reduced ceremony never permits overwriting another worker's changes. See `TASK-LEDGER-AND-RECOVERY.md` for ledger and recovery details.
@@ -47,11 +48,11 @@ Use `PARALLEL-WORKTREES-AND-MERGE-GATE.md`, `templates/handoff-manifest.md`, and
 
 ## Escalation triggers
 
-Stop editing when scope reaches shared configuration, production, public output, sensitive data, another writer's files, irreversible effects, or uncertain rollback. Preserve the diff, record the new risk and evidence in the ledger, and notify the coordinator. Resume only under a revised brief with heavy controls and required approvals established. Do not perform the risky action before escalating.
+Automatically escalate to heavy lane at any trigger: a second file, a second agent, config/auth/secret touched, the narrow test fails twice, or work becomes public/production-bound. Stop fast-lane edits at the trigger and apply heavy controls before continuing. Also stop for sensitive data, another writer's files, irreversible effects, or uncertain rollback. Preserve the diff, record the new risk and evidence in the ledger, and notify the coordinator. Resume only under a revised brief with heavy controls and required approvals established. Do not perform the risky action before escalating.
 
 ## Downgrade rules
 
-The coordinator may downgrade before remaining work begins only when evidence shows every fast condition holds. An internal draft may be separated from its later public release: drafting can be fast while release remains heavy. Record decision owner, reason, remaining scope, and retained checks. Deadline pressure or tokens already spent do not justify downgrade.
+The coordinator may downgrade before remaining work begins only when evidence shows every fast condition holds. An internal draft can be fast only when not already public-bound and every fast criterion holds. Public-bound drafting and release remain heavy. Record decision owner, reason, remaining scope, and retained checks. Deadline pressure or tokens already spent do not justify downgrade.
 
 ## Failure modes
 

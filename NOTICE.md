@@ -11,7 +11,8 @@ The templates in `templates/` (`AGENTS.md`, `CURRENT.md`, `HANDOFF.md`,
 `verification-checklist.md`, `task-ledger.md`, `diff-feedback.md`,
 `ui-defect-report.md`, `design-handoff-brief.md`, `handoff-manifest.md`,
 `quota-budget.md`, `delta-report.md`, `lesson-record.md`,
-`lane-decision.md`) and the issue-form definitions in
+`lane-decision.md`, `decision-log.md`, `weekly-self-measurement.md`) and
+the issue-form definitions in
 `.github/ISSUE_TEMPLATE/` are licensed under the MIT License. See
 [`LICENSE`](LICENSE) for the full text. Use them in your own projects,
 including commercial ones, with the copyright and permission notice retained.

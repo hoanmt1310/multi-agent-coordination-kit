@@ -15,6 +15,10 @@ Use these operating thresholds as configurable defaults, not provider rules:
 
 Do not interpret a missing reading as unlimited capacity. These thresholds are examples for a coordination workflow and should be adapted to the actual account and budget.
 
+### waiting-for-quota
+
+Below the configured quota threshold, routine work is not dispatched: record waiting-for-quota, observed reading, reset time and time zone. Resume after the recorded reset time with fresh quota and lock checks. Unknown reset times stay unknown pending verification. Urgent work requires explicit human approval. An unanswered quota warning leaves work blocked; do not switch agents silently.
+
 ## Route by task demands
 
 Light work includes short formatting changes, narrow file inspections, and mechanical edits with clear checks. Balanced work includes ordinary implementation, bounded research synthesis, and routine debugging. Heavy work includes complex cross-component reasoning, ambiguous failures, or substantial integration risk.
@@ -31,14 +35,19 @@ Separate setup from steady-state work. Initial environment inspection, dependenc
 
 ### Per-task ceiling and stop threshold
 
-Record the task's lane, token ceiling, and a lower stop-and-report threshold
-with enough reserve for verification and one delta report. Account for
-relevant context, tool output, failed attempts, probes, integration, and
-review using the usage categories the runtime exposes. Before exceeding the
-threshold, stop and report to the coordinator; continuing requires a revised
-budget. If usage is unavailable, record that limit and use a conservative
-estimate to stop early rather than treating unknown usage as zero. See
-`templates/lane-decision.md`.
+Default budgets counted across all agents involved (k = 1,000 tokens):
+
+| Task type | Total budget |
+|---|---|
+| Small fix | 30k |
+| Feature | 80k |
+| UI screen | 60k |
+| Research | 40k |
+| Deploy/public | 80k |
+
+At 80% the coordinator reviews remaining work and reserves verification/report capacity. At 100% the task stops and reports before more spend; continuing needs an explicitly approved higher budget. Include context, tool output, failed attempts, probes, design reads, integration and review across all agents without double-counting runtime usage categories.
+
+Record budget changes in the ledger or session report: date / old / new / reason / triggering metric. Missing tokens used is unknown or explicitly estimated, never invented and never locking the budget: approved revisions remain possible. Use conservative estimates and stop early when uncertainty prevents a safe bound; missing telemetry never waives the ceiling. See `templates/quota-budget.md`.
 
 ## Compare estimate with actual use
 

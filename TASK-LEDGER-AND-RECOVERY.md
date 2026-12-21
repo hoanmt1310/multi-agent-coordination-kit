@@ -13,6 +13,7 @@ Minimum fields include task identifier, objective, owner, state, allowed paths, 
 - **queued:** accepted for consideration; no writer holds its scope.
 - **running:** the assigned owner has acquired the writer lock and started work.
 - **blocked:** progress requires a named dependency or decision.
+- **waiting-for-quota:** no routine dispatch below the quota threshold; resume after recorded reset time with fresh quota and lock checks. Urgent work needs explicit human approval; see `QUOTA-AND-TOKEN-BUDGET.md`.
 - **stale:** activity cannot be confirmed within the agreed heartbeat window.
 - **done:** acceptance checks passed and evidence identifies the delivered revision.
 - **failed:** the attempt ended without meeting acceptance; record what remains.
@@ -45,6 +46,12 @@ Record who requested the stop, when it was acknowledged, how termination was ver
 Start with the handoff manifest. Validate its schema, expected source, relative paths, sizes, and SHA-256 values before reading or executing listed content. A checksum detects changes relative to a trusted manifest; it does not prove authorship or safety.
 
 Compare the manifest with the actual diff and check evidence. Reuse only verified outputs. Run unfinished checks as needed, recording their revision and result. Never blindly rerun a crashed task: it may have already changed files or produced an external effect.
+
+## Retry policy
+
+Never retry blind: verify real state first (process, files, ledger, live service where relevant), because public/production work may have partially applied. A retry is any new dispatch of the same task after a failure. A reformatted-delta request is not a retry but counts in the token budget; a probe timeout counts as one retry.
+
+Maximum 2 retries per task across all causes. Each retry brief carries last known state, verified effects, outstanding checks and cumulative count. A new owner or cause never resets the count; at the cap stop and report. Merge conflict in heavy lane: stop, do not auto-resolve, report.
 
 ## Common failure modes
 

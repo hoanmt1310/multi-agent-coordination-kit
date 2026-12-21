@@ -9,6 +9,14 @@ Keep this page next to your `AGENTS.md`. It answers three questions before
 every dispatch: **which agent, is anyone already writing, and can we afford
 it?**
 
+## Decision priority and approvals
+
+Decision priority: safety and public-exposure risk > fit to the task > quota health > token cost > speed. Record every rule conflict as one decision log line using `templates/decision-log.md`: date / task ID / rules in conflict / rule applied / reason.
+
+Always confirm with the human before deploying to production, deleting data, changing payment/billing logic, publishing content publicly, using a new or unknown credential, changing access control/permissions, or spending beyond the task budget. Existing account, contact, spending, and irreversible-action gates still apply. Everything else inside granted authority runs without manual approval.
+
+A quota warning with no answer leaves the task blocked: do not dispatch or switch agents silently. Below the configured quota threshold, routine work enters `waiting-for-quota` until the recorded reset time; urgent work needs explicit human approval. See `QUOTA-AND-TOKEN-BUDGET.md`.
+
 ## 1. Route by fit, not by habit
 
 | Task type | Route to | Why |
@@ -32,8 +40,8 @@ set thresholds you will actually obey. A starting point:
 | Quota remaining | Behaviour |
 |---|---|
 | Above 50% | Normal routing. |
-| 20–50% | Warn. Prefer balanced/light models. Estimate heavy tasks before starting them. |
-| Below 20% | Stop heavy dispatch. Finish in-flight work, do read-only prep, or ask the human. |
+| 20–50% | Warn; below the configured threshold, wait for reset. Urgent work requires explicit human approval. |
+| Below 20% | No routine dispatch; record waiting-for-quota and reset time. Ask the human for urgent work. |
 | Unknown / unverifiable | Do not dispatch heavy work. "Probably fine" is how a session dies halfway through a migration. |
 
 Log model/mode and quota used after every session, **including failed

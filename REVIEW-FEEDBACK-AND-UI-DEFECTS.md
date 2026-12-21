@@ -51,11 +51,21 @@ For keyboard or focus defects, use the original input sequence and verify visibl
 Visual QA only counts as verified when backed by real artifacts captured from the actual runner or browser:
 
 - [ ] Desktop and mobile screenshots captured from the actual runner/browser (sanitized sample data only).
-- [ ] Measured horizontal-overflow numbers for each tested width (for example, `scrollWidth` versus viewport width, confirming no unintended horizontal overflow).
+- [ ] Measured horizontal-overflow numbers for each tested width (for example, `scrollWidth - clientWidth`; any value above 0 is a defect).
 - [ ] A concise log of the key interactions exercised (such as clicks, toggles, form or modal states, and reload/refresh checks).
 - [ ] Explicit viewport width/height, theme, and interaction state named for each artifact so a reviewer can retest the exact same conditions.
 
 Without these artifacts, visual QA cannot be claimed as done; report the check as `not yet checked` / `unverified` in the verification checklist and delta report.
+
+### Interaction log and overflow
+
+Default breakpoints: desktop 1440px, mobile 390px. Horizontal overflow is `scrollWidth - clientWidth`; any value above 0 is a defect. Capture real screenshots and measurements at each width, labeled with viewport, theme, and state.
+
+Log primary CTA click; menu/modal/drawer open and close; form submit with valid input and one invalid field; theme switch if available; navigation between two main pages. Each entry: action / expected / actual / pass-fail. An absent interaction is logged "not present" and never counts as passed.
+
+| Action | Expected | Actual | Pass-fail | Viewport/theme/state and artifact |
+|---|---|---|---|---|
+| {{ACTION_OR_NOT_PRESENT}} | {{EXPECTED}} | {{ACTUAL_OR_NOT_PRESENT}} | {{PASS_FAIL_OR_NOT_PRESENT}} | {{REFERENCE}} |
 
 ## Failure modes and closure
 

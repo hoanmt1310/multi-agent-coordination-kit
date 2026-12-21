@@ -21,6 +21,12 @@ State the audience, primary task, target screens, required interactions, support
 
 Do not put real customer records into a design fixture. Use fictional labels, synthetic values, and representative content lengths. Include long labels and empty fields where they matter to layout.
 
+## Read budget and cache
+
+Reading the design system and screen HTML counts toward the UI screen budget, never a separate budget (see `QUOTA-AND-TOKEN-BUDGET.md`). Read the design system once per project and cache a summary of tokens/colors/typography/spacing of at most 1,500 tokens. Record source revision and refresh when the system changes.
+
+Per screen, read only the HTML sections the task touches plus the shared layout wrapper. If the full read would exceed 40% of the budget, ask the designer for a condensed per-screen spec and pass that plus relevant HTML. A cached summary never replaces real HTML for complex layouts.
+
 ## Check design tokens explicitly
 
 Document token names, values, intended use, and any theme variation. Tokens should communicate a system instead of a collection of isolated values.

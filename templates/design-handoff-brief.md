@@ -7,6 +7,11 @@ Template license: MIT.
 - Original HTML / styles / manifest / approved revision: {{SOURCE_REFERENCES}}
 - Origin and reuse permissions: {{ORIGIN_AND_PERMISSIONS}}
 - Authoritative design system: {{DESIGN_SYSTEM}}
+- UI screen budget / design-read usage (included, not separate): {{BUDGET}} / {{USAGE_OR_UNKNOWN}}
+- Cached system summary (max 1,500 tokens) / source revision / invalidation: {{CACHE}} / {{REVISION}} / {{CHANGES}}
+- Relevant HTML sections + shared layout wrapper: {{HTML_SCOPE}}
+- Full read estimate / 40% threshold: {{ESTIMATE}} / {{THRESHOLD}}; above it ask designer for condensed per-screen spec plus relevant HTML.
+- Complex layout real HTML reviewed (cache never substitutes): {{EVIDENCE}}
 - Change type: {{token-only|structural-rebuild}}
 - Colors / themes / contrast checks: {{COLORS}}
 - Type / fallbacks / sizes / line heights: {{TYPOGRAPHY}}

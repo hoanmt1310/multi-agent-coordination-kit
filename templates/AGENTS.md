@@ -22,6 +22,8 @@ This file contains immutable rules only: scope, permissions, prohibitions, coord
 
 ## Routing and quota guardrails
 
+Decision priority: safety and public-exposure risk > fit to the task > quota health > token cost > speed; log conflicts per `ROUTING-AND-BUSY-LOCK.md` and `templates/decision-log.md` in the sample tree.
+
 - Light work: cheapest fast model. Normal work: balanced model. Heavy/risky work: strongest model only.
 - Check quota before dispatch. Define thresholds here: warn below {{QUOTA_WARN_PERCENT}}%, stop/ask below {{QUOTA_STOP_PERCENT}}%.
 - Estimate cost before heavy tasks. Log model/mode and quota used after every session, including failed attempts.
@@ -36,6 +38,7 @@ This file contains immutable rules only: scope, permissions, prohibitions, coord
 ## Approval gates
 
 Ask the human before: destructive changes, publishing/posting, contacting third parties, opening accounts, spending money, changing credentials/security settings, or anything irreversible.
+Apply the critical confirmation list and unanswered-quota-warning rule in `ROUTING-AND-BUSY-LOCK.md` in the sample tree when adapting these rules.
 Routine work inside approved scope runs without plan review. After approval, resume the agent immediately so tasks do not sit in a false-running state.
 
 ## Safety

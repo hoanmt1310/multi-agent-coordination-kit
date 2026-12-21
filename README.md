@@ -1,8 +1,6 @@
 # Token-Efficient Multi-Agent Coordination Kit — free sample
 
-**Coordinate coding agents such as Codex, Antigravity, and Claude Code without
-collisions, false "done", or quota bonfires — and without burning tokens on
-ceremony small tasks do not need.**
+**Token-efficient multi-agent coordination for coding agents: route work, prevent writer collisions, and verify results with bounded budgets and evidence.**
 
 Use a **fast lane** for small, reversible, single-agent work (no plan review,
 worktree, manifest, or line-feedback round) and a **heavy lane** for
@@ -10,7 +8,8 @@ multi-agent, production, or public changes (writer lock, isolated worktrees,
 merge gate, handoff manifest, public audit, visual QA). A task ledger,
 quota-aware routing, a per-task token budget with a stop-and-report threshold,
 and one short delta report per task keep agents from re-reading history,
-running duplicates, or looping thank-yous. Token savings depend on the task;
+running duplicates, or looping thank-yous. It works with coding agents such
+as Codex, Antigravity, and Claude Code. Token savings depend on the task;
 no percentage is guaranteed. Tool names are neutral examples only; no
 endorsement or affiliation is implied.
 
@@ -36,12 +35,22 @@ The fast lane also helps with occasional single-agent work. The heavier
 coordination controls are intended for shared work or changes with wider
 consequences.
 
+## Features
+
+- Fast/heavy lanes with automatic escalation; task ledger and busy lock.
+- Delta reports; isolated git worktrees and merge gate.
+- Quota/token budgets by task type with 80% review and 100% stop-and-report.
+- Decision priority and decision log; verify-state-first retries with limits.
+- waiting-for-quota with recorded reset and explicit urgent approval.
+- Design handoff with read budget/cache; visual QA artifacts and interaction log.
+- Probe budget hard cap; weekly self-measurement for evidence-based adjustments.
+
 ## What is in this sample
 
 | File | What it gives you |
 |---|---|
 | [`SAMPLE-CHAPTER.md`](SAMPLE-CHAPTER.md) | The full sample chapter: the coordinator loop — route, lock, brief, verify, record. |
-| [`ROUTING-AND-BUSY-LOCK.md`](ROUTING-AND-BUSY-LOCK.md) | One-page routing matrix, quota guardrails, and the one-writer busy-lock protocol. |
+| [`ROUTING-AND-BUSY-LOCK.md`](ROUTING-AND-BUSY-LOCK.md) | Routing, decision priority, critical approvals, quota guardrails, and busy lock. |
 | [`templates/AGENTS.md`](templates/AGENTS.md) | Immutable project rules: roles, read order, approval gates. |
 | [`templates/CURRENT.md`](templates/CURRENT.md) | True current state, active work, and the busy lock, readable in two minutes. |
 | [`templates/HANDOFF.md`](templates/HANDOFF.md) | Session detail for the next agent. |
@@ -50,10 +59,10 @@ consequences.
 | [`templates/session-report.md`](templates/session-report.md) | Session report with agent, model/mode, and quota used. |
 | [`templates/verification-checklist.md`](templates/verification-checklist.md) | Evidence checklist to run before believing "done". |
 | [`PARALLEL-WORKTREES-AND-MERGE-GATE.md`](PARALLEL-WORKTREES-AND-MERGE-GATE.md) | Isolated worktrees/branches per writer, with a review and merge gate. |
-| [`TASK-LEDGER-AND-RECOVERY.md`](TASK-LEDGER-AND-RECOVERY.md) | Task ledger, writer lock, Stop/Reassign honesty, and crash recovery without duplicate reruns. |
-| [`REVIEW-FEEDBACK-AND-UI-DEFECTS.md`](REVIEW-FEEDBACK-AND-UI-DEFECTS.md) | Line-level diff feedback and reproducible UI defect capture. |
-| [`DESIGN-HANDOFF.md`](DESIGN-HANDOFF.md) | Design-system plus original HTML handoff — never screenshots alone. |
-| [`QUOTA-AND-TOKEN-BUDGET.md`](QUOTA-AND-TOKEN-BUDGET.md) | Quota preflight, warning thresholds, model routing, and round caps. |
+| [`TASK-LEDGER-AND-RECOVERY.md`](TASK-LEDGER-AND-RECOVERY.md) | Ledger and waiting-for-quota states, verify-state-first recovery, maximum 2 retries, conflict stop. |
+| [`REVIEW-FEEDBACK-AND-UI-DEFECTS.md`](REVIEW-FEEDBACK-AND-UI-DEFECTS.md) | Line-level review, real visual QA artifacts, overflow measurements, and interaction log. |
+| [`DESIGN-HANDOFF.md`](DESIGN-HANDOFF.md) | Design system and real HTML handoff with shared UI read budget and bounded cache. |
+| [`QUOTA-AND-TOKEN-BUDGET.md`](QUOTA-AND-TOKEN-BUDGET.md) | Task-type budgets, 80% review, 100% stop, quota waits, and round caps. |
 | [`templates/task-ledger.md`](templates/task-ledger.md) | Ledger row template: owner, lock, heartbeat, state, evidence. |
 | [`templates/diff-feedback.md`](templates/diff-feedback.md) | Line-level review finding with acceptance check. |
 | [`templates/ui-defect-report.md`](templates/ui-defect-report.md) | UI defect capture: selector, HTML, computed style, viewport, theme. |
@@ -61,9 +70,11 @@ consequences.
 | [`templates/handoff-manifest.md`](templates/handoff-manifest.md) | File handoff manifest with SHA-256 and size per file. |
 | [`templates/quota-budget.md`](templates/quota-budget.md) | Quota/token budget, estimate vs actual, failed attempts included. |
 | [`FAST-LANE-AND-HEAVY-LANE.md`](FAST-LANE-AND-HEAVY-LANE.md) | Choose controls by blast radius: fast lane skips ceremony, heavy lane keeps lock/worktree/merge gate/audit. |
-| [`DELTA-REPORTS-AND-LESSONS.md`](DELTA-REPORTS-AND-LESSONS.md) | One short delta report per task; lessons scored for usefulness with review/expiry so context stays clean. |
-| [`PROPOSE-PROBE-COMPOSE.md`](PROPOSE-PROBE-COMPOSE.md) | Budgeted two-probe comparison for hard or previously failed work — and when not to use it. |
-| [`templates/delta-report.md`](templates/delta-report.md) | Compact done/files/tests/evidence/remaining/quota report. |
+| [`DELTA-REPORTS-AND-LESSONS.md`](DELTA-REPORTS-AND-LESSONS.md) | Delta reports with tokens used, scoped lessons with expiry, and weekly self-measurement. |
+| [`PROPOSE-PROBE-COMPOSE.md`](PROPOSE-PROBE-COMPOSE.md) | Hard-capped probes for difficult work; one probing agent by default. |
+| [`templates/delta-report.md`](templates/delta-report.md) | Compact done/files/tests/evidence/remaining/quota/tokens used report. |
+| [`templates/decision-log.md`](templates/decision-log.md) | One line per rule conflict: date, task, rules, applied rule, reason. |
+| [`templates/weekly-self-measurement.md`](templates/weekly-self-measurement.md) | Weekly token average, rework, over-budget and visual-artifact coverage metrics. |
 | [`templates/lesson-record.md`](templates/lesson-record.md) | Lesson with usefulness score, reuse count, owner, review and expiry dates. |
 | [`templates/lane-decision.md`](templates/lane-decision.md) | Lane checklist, escalation triggers, token budget and stop threshold. |
 
@@ -85,7 +96,7 @@ consequences.
    work retains the merge gate, handoff manifest, line feedback, public audit,
    and desktop/mobile visual QA where a UI changes. Visual QA requires real
    desktop/mobile screenshots, measured horizontal-overflow numbers
-   (`scrollWidth` vs viewport width), and an interaction log; without artifacts,
+   (`scrollWidth - clientWidth`, any value above 0 is a defect), and an interaction log; without artifacts,
    report it as `not yet checked`
    ([`REVIEW-FEEDBACK-AND-UI-DEFECTS.md`](REVIEW-FEEDBACK-AND-UI-DEFECTS.md)).
 6. Accept work from one delta report

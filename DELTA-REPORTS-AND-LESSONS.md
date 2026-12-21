@@ -15,6 +15,7 @@ Use `templates/delta-report.md`. Identify the task, agent role, and observed mod
 - [ ] **Tests:** executed checks, results, and material gaps; separate proposed checks.
 - [ ] **Evidence:** sanitized references or reproducible commands supporting each material claim.
 - [ ] **Remaining:** blockers, deferred acceptance criteria, next owner, and required decisions.
+- [ ] **Tokens used:** actual usage and source or unknown/explicit estimate, across all agents including failures.
 - [ ] **Quota:** observed usage, source, and relevant windows, including failed attempts; unknown stays unknown.
 - [ ] **Model/mode:** observed runtime identity and mode, or an explicit visibility limit.
 
@@ -48,6 +49,12 @@ Use this local usefulness scale as an editorial aid, not a measured performance 
 - [ ] Exclude expired lessons from active context until reviewed and renewed.
 
 The coordinator maintains a small active set and prunes stale, contradictory, redundant, or low-value lessons. Preserve a short retirement reason when traceability matters without loading archives into every task. Read only lessons whose triggers match the current problem.
+
+## Weekly self-measurement
+
+Review four metrics weekly using `templates/weekly-self-measurement.md`: average tokens per task; rework rate (share of tasks reopened within 7 days after being reported done); share of tasks over budget; share of visual QA claims backed by real artifacts.
+
+Record cohort, numerator/denominator, usage coverage and evidence. Rework uses done tasks with a full 7-day observation window; younger tasks remain pending. Unknown usage is excluded from token calculations with coverage disclosed, never counted as zero. No eligible denominator means unknown/not applicable. Include unsupported visual QA claims in the denominator. Use results to adjust budgets and lane criteria from evidence; record owner, reason and effective date. Budget changes follow `QUOTA-AND-TOKEN-BUDGET.md`.
 
 ## Failure modes
 
