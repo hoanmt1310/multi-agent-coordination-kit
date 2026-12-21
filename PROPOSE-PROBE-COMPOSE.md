@@ -14,7 +14,7 @@ Do not use it for routine, small, reversible work with a clear path and narrow c
 - [ ] Explain why one direct bounded attempt leaves material uncertainty.
 - [ ] Define the same acceptance target and evaluation criteria for both approaches.
 - [ ] Reserve tokens for comparison, integration, verification, and the final delta report.
-- [ ] Set a total ceiling, per-probe budgets, attempt cap, and stop-and-report threshold.
+- [ ] Set a total ceiling, per-probe branch caps (at most 15 minutes, 3 files, and 20,000 tokens), attempt cap, and stop-and-report threshold.
 - [ ] Confirm isolated scopes, writer ownership, and prohibited external effects.
 
 If probes cannot discriminate within those limits, narrow the question or let the coordinator reconsider the method. Two speculative full implementations are not narrow probes.
@@ -27,7 +27,17 @@ For a generic local parser with ambiguous separators, one approach might use exp
 
 ## Probe in isolation
 
-Give each probe a separate scratch scope or worktree, fixed inputs, and a minimal artifact. Keep shared acceptance criteria read-only. Run sequentially by default; parallel execution needs explicit coordination and non-overlapping ownership. Agents must not rewrite project rules, lower acceptance criteria, broaden permissions, or alter evaluation fixtures to manufacture a pass.
+Give each probe a separate scratch scope or worktree, fixed inputs, and a minimal artifact. Keep shared acceptance criteria read-only. Use one probing agent by default and run probes sequentially; allow parallel probes only for production/public work or previously failed work, with explicit coordination and non-overlapping ownership. Agents must not rewrite project rules, lower acceptance criteria, broaden permissions, or alter evaluation fixtures to manufacture a pass.
+
+### Probe branch hard cap
+
+Enforce a hard cap on every probe branch:
+
+- Maximum **15 minutes** wall-clock execution time.
+- Maximum **3 files** touched per probe branch.
+- Maximum **20,000 tokens** per probe branch.
+- **One probing agent** by default; run parallel probes only for production/public work or previously failed work.
+- Exceeding any cap immediately stops that probe branch and reports status plus evidence to the coordinator before any further spend. Do not silently widen the budget or start another probe.
 
 - [ ] Record starting state and cleanup or rollback steps.
 - [ ] Restrict execution to the approved local environment and fixture set.

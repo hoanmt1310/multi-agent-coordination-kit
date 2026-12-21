@@ -46,6 +46,17 @@ After a correction, reproduce the original steps at the same viewport, theme, an
 
 For keyboard or focus defects, use the original input sequence and verify visible focus as well as behavior. For content overflow, keep the same fictional content length. Do not replace difficult sample content with shorter text merely to make a screenshot look correct.
 
+## Visual QA artifact gate
+
+Visual QA only counts as verified when backed by real artifacts captured from the actual runner or browser:
+
+- [ ] Desktop and mobile screenshots captured from the actual runner/browser (sanitized sample data only).
+- [ ] Measured horizontal-overflow numbers for each tested width (for example, `scrollWidth` versus viewport width, confirming no unintended horizontal overflow).
+- [ ] A concise log of the key interactions exercised (such as clicks, toggles, form or modal states, and reload/refresh checks).
+- [ ] Explicit viewport width/height, theme, and interaction state named for each artifact so a reviewer can retest the exact same conditions.
+
+Without these artifacts, visual QA cannot be claimed as done; report the check as `not yet checked` / `unverified` in the verification checklist and delta report.
+
 ## Failure modes and closure
 
 Selectors can match multiple elements. HTML snippets can become stale after rerendering. Computed styles may reflect an intermediate animation frame. Screenshots can hide horizontal overflow outside the crop. Document these limits and recapture evidence when necessary.

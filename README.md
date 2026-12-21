@@ -83,7 +83,11 @@ consequences.
    files.
 5. Execute the lane's checks. Fast work keeps a narrow test/read-back; heavy
    work retains the merge gate, handoff manifest, line feedback, public audit,
-   and desktop/mobile visual QA where a UI changes.
+   and desktop/mobile visual QA where a UI changes. Visual QA requires real
+   desktop/mobile screenshots, measured horizontal-overflow numbers
+   (`scrollWidth` vs viewport width), and an interaction log; without artifacts,
+   report it as `not yet checked`
+   ([`REVIEW-FEEDBACK-AND-UI-DEFECTS.md`](REVIEW-FEEDBACK-AND-UI-DEFECTS.md)).
 6. Accept work from one delta report
    ([`templates/delta-report.md`](templates/delta-report.md)) verified against
    [`templates/verification-checklist.md`](templates/verification-checklist.md);
@@ -91,8 +95,10 @@ consequences.
    session-level accounting. Cap review/thank-you rounds as in
    [`QUOTA-AND-TOKEN-BUDGET.md`](QUOTA-AND-TOKEN-BUDGET.md).
 7. Use [`PROPOSE-PROBE-COMPOSE.md`](PROPOSE-PROBE-COMPOSE.md) only when a hard
-   or previously failed task warrants two bounded probes. Agents may propose
-   lessons; the coordinator scores, reviews, and prunes them
+   or previously failed task warrants bounded probing: one probing agent by
+   default, hard-capped per branch at 15 minutes, 3 files, and 20,000 tokens
+   (parallel probes only for production/public or previously failed work).
+   Agents may propose lessons; the coordinator scores, reviews, and prunes them
    ([`DELTA-REPORTS-AND-LESSONS.md`](DELTA-REPORTS-AND-LESSONS.md)).
 
 That is the whole loop. The sample chapter explains why each step exists and

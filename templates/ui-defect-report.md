@@ -16,10 +16,12 @@ Template license: MIT. Sanitize all captured content.
 - Expected / requirement reference: {{EXPECTED}} / {{REFERENCE}}
 - Actual / impact: {{ACTUAL}} / {{IMPACT}}
 - Timing or animation dependency: {{TIMING}}
-- Screenshot reference / capture time: {{SCREENSHOT}} / {{TIME}}
+- Desktop + mobile screenshot references (actual runner/browser, labeled with viewport, theme, state, capture time): {{DESKTOP_AND_MOBILE_SCREENSHOTS}} / {{TIME}}
+- Measured horizontal-overflow numbers (`scrollWidth` vs viewport width per tested width): {{SCROLLWIDTH_VS_VIEWPORT}}
+- Key interactions log (viewport, theme, state, and actions exercised): {{INTERACTION_LOG}}
 - Fix revision: {{FIX_REVISION}}
 - Retest using SAME viewport, theme, data and steps: {{RETEST_EVIDENCE}}
 - Adjacent widths / required themes checked: {{ADDITIONAL_CHECKS}}
-- Result / remaining limits: {{RESULT}} / {{LIMITS}}
+- Result / remaining limits (without visual artifacts, report `not yet checked` / `unverified`): {{RESULT}} / {{LIMITS}}
 
-Checklist: no secrets in attributes, input values, screenshots, or snippets; recapture stale element evidence.
+Checklist: no secrets in attributes, input values, screenshots, or snippets; name viewport, theme, and state on every artifact; visual QA cannot be claimed as done without real desktop + mobile screenshots, measured horizontal-overflow numbers, and an interaction log; recapture stale element evidence.

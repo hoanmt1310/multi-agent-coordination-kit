@@ -15,6 +15,15 @@ Use before claiming “done”. Mark unverified items as unverified; do not upgr
 - [ ] Live/read-back check done where applicable: {{CHECK}}.
 - [ ] Failed attempts recorded, including quota/cost.
 
+## Visual QA artifact gate (when UI changes)
+
+Visual QA only counts with real artifacts from the actual runner/browser. If any artifact is missing, do not claim visual QA as done — mark it `not yet checked` / `unverified`.
+
+- [ ] Desktop + mobile screenshots captured from the actual runner/browser, labeled with viewport, theme, and state: {{SCREENSHOT_ARTIFACTS}}.
+- [ ] Measured horizontal-overflow numbers recorded per tested width (`scrollWidth` vs viewport width): {{OVERFLOW_MEASUREMENTS}}.
+- [ ] Log of key interactions exercised (clicks, state transitions, reload checks), tied to viewport/theme/state: {{INTERACTION_LOG}}.
+- [ ] Visual QA status: {{VERIFIED_WITH_ARTIFACTS_OR_NOT_YET_CHECKED_UNVERIFIED}}.
+
 ## Sanitization
 
 - [ ] No passwords, tokens, API keys, cookies, verification codes, or payment data.
